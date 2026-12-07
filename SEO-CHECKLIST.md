@@ -4,6 +4,14 @@ Implementation date: 27 October 2026. Owner: Everest Super Chemical Udhyog.
 
 Follow-up: the owner requested removal of the entry animation. The homepage now opens directly; historical before/after measurements below describe the earlier SEO release and are not a new performance measurement after removal.
 
+## Follow-up audit — 7 December 2026
+
+- Live technical crawl passed 44 sitemap pages, 80 internal targets and eight image targets before this release. Metadata, canonicals, headings, robots, image alternatives, OG images, structured data and expected missing-product 404s passed.
+- Category product lists now expose the centrally maintained, owner-confirmed pack sizes. Smaller-quantity wording appears only for the seven confirmed products. No price, stock or grade was inferred.
+- Removed unconfirmed marble-floor suitability, TCCA tablet form and light-grade soda ash aliases from shared product data, including the visible aliases, metadata and Product alternateName output.
+- Sitemap modification dates change only for the three category pages and three corrected product pages. Existing quote and WhatsApp destinations are retained.
+- Quote prefill regression checks and all 52 mocked API cases passed without sending real emails. No new Search Console, GA4, ranking or performance measurement is implied by this audit.
+
 ## Follow-up audit — 28 October 2026
 
 - Live crawl passed all 44 sitemap pages, 80 internal link targets and eight page-image targets. No missing metadata, canonical, H1, image alt attribute, broken internal target or indexing tag blocker was found by these checks.

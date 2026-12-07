@@ -8,6 +8,7 @@ import { products } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { getGuide } from "@/lib/guides";
+import { getProductPackaging } from "@/lib/product-packaging";
 
 export function generateStaticParams() {
   return categoryLandingPages.map(({ slug }) => ({ slug }));
@@ -95,12 +96,20 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </Reveal>
         <div className="border-t border-line">
-          {items.map((item, index) => <Reveal key={item.slug} delay={Math.min(index * 0.03, 0.18)}>
+          {items.map((item, index) => {
+            const packaging = getProductPackaging(item.slug);
+            return <Reveal key={item.slug} delay={Math.min(index * 0.03, 0.18)}>
             <Link href={`/products/${item.slug}`} className="group grid grid-cols-[1fr_auto] gap-5 py-5 border-b border-line hover:bg-cream/70 transition-colors px-2 -mx-2">
-              <span><strong className="font-display text-xl text-ink group-hover:text-amber-deep block mb-1">{item.name}</strong><small className="text-muted">{item.useCase}</small></span>
+              <span>
+                <strong className="font-display text-xl text-ink group-hover:text-amber-deep block mb-1">{item.name}</strong>
+                <small className="text-muted block">{item.useCase}</small>
+                <span className="text-sm text-ink/70 block mt-2">Pack sizes: {packaging.label}</span>
+                {packaging.smallerQuantities && <small className="text-muted block mt-1">Smaller quantities on request</small>}
+              </span>
 
             </Link>
-          </Reveal>)}
+          </Reveal>;
+          })}
         </div>
       </section>
 

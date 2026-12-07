@@ -24,15 +24,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${site.url}/products/${p.slug}`,
-    // Packaging guidance aligned with confirmed standard packs on 22 November.
-    lastModified: new Date("2026-11-22"),
+    // Preserve the packaging edit date; only the three alias corrections are newer.
+    lastModified: new Date(["floor-cleaner", "tcca-90", "soda-ash-powder"].includes(p.slug) ? "2026-12-07" : "2026-11-22"),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const categoryRoutes = categoryLandingPages.map((page) => ({
     url: `${site.url}/chemicals/${page.slug}`,
-    lastModified: CONTENT_LAST_UPDATED,
+    lastModified: new Date("2026-12-07"),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
