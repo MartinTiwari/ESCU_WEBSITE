@@ -43,7 +43,7 @@ const productBuyingContent: Partial<Record<string, ProductBuyingContent>> = {
       {
         question: "How do I choose floor cleaner for tile, marble or vinyl?",
         answer:
-          "Share the floor material, finish and cleaning method, including whether you use a mop or machine. This catalogue lists a multi-surface floor cleaner; confirm suitability and product instructions for your specific flooring before ordering.",
+          "Share the floor material, finish and cleaning method, including whether you use a mop or machine. Confirm the offered formulation, suitability and product instructions for your specific flooring before ordering; a general floor-cleaner name does not establish compatibility.",
       },
     ],
   },

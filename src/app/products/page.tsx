@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import { categories, industries, products } from "@/lib/products";
 import { site, whatsappLink } from "@/lib/site";
 import Reveal from "@/components/Reveal";
@@ -49,6 +50,9 @@ export default async function ProductsPage({
   const { category: requestedCategory, industry: requestedIndustry } = await searchParams;
   const industry = industries.find((value) => value === requestedIndustry);
   const category = categories.find((value) => value === requestedCategory);
+  // Old category-only filter URLs duplicate the dedicated landing pages.
+  // Industry combinations still need the interactive catalogue.
+  if (category && !industry) permanentRedirect(getCategoryUrl(category));
   const activeCategories = category ? categories.filter((c) => c === category) : categories;
   const visibleProducts = products.filter((product) => activeCategories.includes(product.category) && (!industry || product.industries.includes(industry)));
 
@@ -99,7 +103,7 @@ export default async function ProductsPage({
         {industry && (
           <div className="mb-6 flex flex-wrap items-center gap-3 text-sm">
             <p className="text-ink">Products for <strong>{industry}</strong></p>
-            <Link href={category ? `/products?category=${encodeURIComponent(category)}` : "/products"} className="text-amber-deep underline underline-offset-4">View all industries</Link>
+            <Link href={category ? getCategoryUrl(category) : "/products"} className="text-amber-deep underline underline-offset-4">View all industries</Link>
           </div>
         )}
         <CatalogueSearch

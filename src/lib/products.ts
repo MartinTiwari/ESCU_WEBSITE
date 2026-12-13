@@ -148,10 +148,10 @@ export const products: Product[] = [
     description: "Floor-cleaning product for commercial housekeeping enquiries; confirm compatibility with the particular floor and finish.",
     overview: "Floor Cleaner is listed for routine housekeeping requirements in hotels, restaurants and commercial buildings. A site may combine tile, stone, vinyl and other finishes, each with its own maintenance restrictions. Tell ESCU which surfaces you clean and whether the method involves a mop or equipment. The offered formulation, its pH and its compatibility must be confirmed; this page does not promise one neutral cleaner for every floor.",
     applications: [
-      "Daily mopping of tiled and vitrified floors",
-      "Polished marble and natural stone",
-      "Vinyl and laminate flooring",
-      "Scrubber-drier machines in large areas",
+      "Routine floor-cleaning supply enquiries",
+      "Housekeeping orders specifying the floor material and finish",
+      "Replacement-cleaner enquiries with the existing product label",
+      "Equipment-cleaning enquiries requiring compatibility confirmation",
     ],
     alsoKnownAs: ["Floor cleaning liquid", "Bulk floor cleaner"],
     handling: "Follow the supplied label and SDS, including any dilution and rinsing instructions. Confirm the cleaner against the floor finish and equipment requirements before use. Keep containers closed and clearly labelled; never mix different cleaning products.",
@@ -163,18 +163,18 @@ export const products: Product[] = [
     useCase: "Heavy Duty Cleaning",
     category: "Housekeeping & Cleaning Chemicals",
     industries: hospitality,
-    description: "Heavy-duty abrasive cleaning powder for tough stains and grime.",
+    description: "Cleaning powder for housekeeping and commercial cleaning enquiries; confirm the formulation and intended surface before ordering.",
     overview:
-      "An abrasive scouring powder for the jobs liquid cleaners cannot shift — baked-on grease in commercial kitchens, stained sinks, and heavily soiled utensils. The abrasive action does the work mechanically rather than chemically, which makes it effective on burnt residue but unsuitable for anything you do not want scratched.",
+      "ESCU supplies Cleaning Powder in 25 kg and 50 kg packs for cleaning enquiries. Tell the team what needs cleaning, the surface material and finish, and your existing cleaning method. Confirm the supplied formulation, surface compatibility and application instructions before selecting it for a kitchen, washroom or other facility. The catalogue does not establish abrasive content, a disinfectant claim or a guaranteed stain-removal result.",
     applications: [
-      "Commercial kitchen sinks and steel surfaces",
-      "Burnt-on grease from pots, pans and utensils",
-      "Stained washroom fixtures",
-      "Heavy soil on hard, scratch-tolerant surfaces",
+      "Commercial housekeeping supply enquiries",
+      "Kitchen-cleaning enquiries identifying the surface and soil",
+      "Washroom-cleaning enquiries requiring formulation review",
+      "Repeat orders matched to an approved product specification",
     ],
-    alsoKnownAs: ["Scouring powder", "Scrubbing powder", "Abrasive cleaning powder"],
+    alsoKnownAs: ["Cleaning powder in bulk", "Housekeeping cleaning powder"],
     handling:
-      "Keep dry — powder cakes if it takes on moisture. Avoid on polished, coated or soft surfaces where the abrasive will leave scratch marks.",
+      "Follow the supplied label and SDS for storage, protective equipment and application. Confirm compatibility before use on polished, coated or delicate surfaces. Keep the original container closed and labelled, and do not mix with other cleaning products.",
     sdsAvailable: false,
   },
   {
@@ -545,9 +545,9 @@ export const products: Product[] = [
       "Effluent treatment plant solids separation",
       "Boosting clarifier performance during high-turbidity periods",
     ],
-    alsoKnownAs: ["Polymer flocculant", "Flocculant", "Polyacrylamide", "Poly electrolyte"],
+    alsoKnownAs: ["Polymer flocculant", "Flocculant", "Poly electrolyte"],
     handling:
-      "Prepare and age solutions properly — polymer needs time to hydrate before it works, and under-mixed solution performs poorly. Spilled polymer becomes extremely slippery when wet; clean up dry where possible. Tell us the application and we will confirm whether you need an anionic, cationic or non-ionic grade.",
+      "Confirm the offered polymer identity, grade and product form with ESCU before ordering. Follow the supplied label, SDS and operator-approved process for preparation, storage, protective equipment and spill handling. Do not assume the same preparation method or dose applies to a replacement product.",
     sdsAvailable: false,
   },
 ];

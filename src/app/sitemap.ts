@@ -24,8 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${site.url}/products/${p.slug}`,
-    // Preserve the packaging edit date; only the three alias corrections are newer.
-    lastModified: new Date(["floor-cleaner", "tcca-90", "soda-ash-powder"].includes(p.slug) ? "2026-12-07" : "2026-11-22"),
+    // Record only actual product content changes, not every deployment.
+    lastModified: new Date(["floor-cleaner", "cleaning-powder", "polyelectrolyte"].includes(p.slug) ? "2026-12-13" : ["tcca-90", "soda-ash-powder"].includes(p.slug) ? "2026-12-07" : "2026-11-22"),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

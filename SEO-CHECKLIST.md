@@ -4,6 +4,14 @@ Implementation date: 27 October 2026. Owner: Everest Super Chemical Udhyog.
 
 Follow-up: the owner requested removal of the entry animation. The homepage now opens directly; historical before/after measurements below describe the earlier SEO release and are not a new performance measurement after removal.
 
+## Follow-up audit — 13 December 2026
+
+- Live baseline crawl passed 44 sitemap pages, 80 internal targets and eight page images. Public search returned the homepage, contact and multiple product/category pages; some cached category results still contained old business details. This is not a complete search index count or a Nepal ranking measurement.
+- Legacy category-only `/products?category=...` URLs now permanently redirect to their dedicated category landing pages. The catalogue and category-plus-industry filters remain available. Local production HTTP checks confirmed all three 308 destinations and four retained catalogue/filter cases.
+- Corrected unsupported floor-surface/equipment compatibility, Cleaning Powder formulation/performance and Polyelectrolyte identity/preparation claims. Product FAQs and public AI exports use the corrected shared content. Confirmed packaging remains unchanged; product-specific SDS and instructions are provided after enquiry.
+- Production build, TypeScript, changed-source lint and all 47 rendered structured-data checks passed. Quote prefill checks and all 52 mocked quote API cases passed without sending real enquiry emails.
+- Product modification dates updated only for Floor Cleaner, Cleaning Powder and Polyelectrolyte. No new account report, real-user performance measurement, guaranteed ranking or AI-citation claim is implied.
+
 ## Follow-up audit — 7 December 2026
 
 - Live technical crawl passed 44 sitemap pages, 80 internal targets and eight image targets before this release. Metadata, canonicals, headings, robots, image alternatives, OG images, structured data and expected missing-product 404s passed.
