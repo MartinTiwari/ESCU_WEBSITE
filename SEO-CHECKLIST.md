@@ -6,6 +6,13 @@ Follow-up: the owner requested removal of the entry animation. The homepage now 
 
 ## Follow-up audit — 13 December 2026
 
+### Commercial-page and backlink follow-up
+
+- Added tailored buying/quotation answers and focused metadata to Ceramic Cleaner, Copper Sulphate, Glass Cleaner, Multi Cleaner Liquid, Soda Ash Powder and Wax Fuel. All six now expose six unique visible FAQs with matching schema. Improved confirmed-pack quotation answers for Bleaching Powder and Caustic Soda Flakes. No specifications, stock, prices or dosing claims were invented.
+- Product ordering information now precedes the longer description on small screens, with direct product-prefilled quote and WhatsApp actions. Desktop retains the two-column arrangement; mobile reading and keyboard order put ordering information first.
+- Production build/TypeScript, source lint, CommonJS syntax check and 47 rendered structured-data checks passed; the exact-six-FAQ guard includes all six affected products. Quote prefill and 52 mocked API checks passed without real emails.
+- Backlink research and ready-to-copy business details/unsent drafts are in `docs/BACKLINK-OUTREACH-2026-12-13.txt`. Directory of Nepal's live free-listing form was inspected; CAPTCHA and directory approval remain. Chamber membership and public-link eligibility are unconfirmed. No outreach, paid listing, private document upload or fabricated relationship was used.
+
 - Live baseline crawl passed 44 sitemap pages, 80 internal targets and eight page images. Public search returned the homepage, contact and multiple product/category pages; some cached category results still contained old business details. This is not a complete search index count or a Nepal ranking measurement.
 - Legacy category-only `/products?category=...` URLs now permanently redirect to their dedicated category landing pages. The catalogue and category-plus-industry filters remain available. Local production HTTP checks confirmed all three 308 destinations and four retained catalogue/filter cases.
 - Corrected unsupported floor-surface/equipment compatibility, Cleaning Powder formulation/performance and Polyelectrolyte identity/preparation claims. Product FAQs and public AI exports use the corrected shared content. Confirmed packaging remains unchanged; product-specific SDS and instructions are provided after enquiry.

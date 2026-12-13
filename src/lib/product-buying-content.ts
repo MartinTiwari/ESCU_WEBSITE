@@ -21,7 +21,7 @@ const productBuyingContent: Partial<Record<string, ProductBuyingContent>> = {
       {
         question: "What is the price of bleaching powder in Nepal?",
         answer:
-          "ESCU quotes bleaching powder on request; a fixed price is not published here. Send the quantity, required grade and delivery location to receive a quotation for your order.",
+          `ESCU lists bleaching powder in ${getProductPackaging("bleaching-powder").label} and quotes prices for each order. Send the number of bags or total kg, required grade and delivery town. Ask the quotation to identify the supplied specification and delivery charges so you can compare the complete order rather than an unsupported online price.`,
       },
       {
         question: "What should I confirm before buying bleaching powder for water treatment?",
@@ -72,7 +72,7 @@ const productBuyingContent: Partial<Record<string, ProductBuyingContent>> = {
       {
         question: "What is the price of caustic soda flakes in Nepal?",
         answer:
-          "Request a quotation for sodium hydroxide flakes with the quantity, required grade and delivery location. The team will confirm current pricing and available packaging; no fixed price is published here.",
+          `The listed pack is ${getProductPackaging("caustic-soda-flakes").label}. Request a quotation for sodium hydroxide flakes with the bag count or total kg, required grade and delivery location. For repeat procurement, include the approved specification or existing label so the team can quote against the same requirement. No fixed price or current stock level is published here.`,
       },
       {
         question: "Are caustic soda flakes the form I need for my process?",
@@ -113,6 +113,54 @@ const productBuyingContent: Partial<Record<string, ProductBuyingContent>> = {
         answer:
           "Confirm the sodium hypochlorite concentration and product specification against your pool's treatment requirements. Tell the team about your pool and dosing equipment before ordering. Water supply and tank orders have a separate liquid chlorine listing.",
       },
+    ],
+  },
+  "ceramic-cleaner": {
+    title: "Ceramic Cleaner Supplier & Bulk Quotes in Nepal",
+    description: `Ceramic cleaner in ${getProductPackaging("ceramic-cleaner").label} from ESCU in Kathmandu. Smaller quantities on request; confirm tile compatibility and delivery.`,
+    questions: [
+      { question: "How do I get a ceramic-cleaner price in Kathmandu?", answer: "Send your preferred drum size, total kg, delivery town and the tile-cleaning task. Mention whether this is routine housekeeping or a particular deposit-removal enquiry. ESCU confirms the offered formulation, current quotation and delivery arrangements before an order is agreed; a catalogue listing is not a live-stock guarantee." },
+      { question: "What should I include when replacing our existing ceramic cleaner?", answer: "Share the current product label or purchasing specification, the tile finish and the cleaning method used by staff. Ask the quotation to identify the proposed replacement and its instructions for review. A matching product name does not establish matching chemistry, compatibility or dilution." },
+    ],
+  },
+  "glass-cleaner": {
+    title: "Glass Cleaner Supplier & Bulk Quotes in Nepal",
+    description: `Glass cleaner in ${getProductPackaging("glass-cleaner").label} for window and mirror cleaning enquiries. Request ESCU pricing in Kathmandu; smaller quantities on request.`,
+    questions: [
+      { question: "How can I request a bulk glass-cleaner price in Nepal?", answer: "State the drum size, total quantity and delivery location, then describe the windows, mirrors or partitions to be cleaned. Include any formulation or fragrance requirement in your purchasing brief. ESCU confirms the offered product, availability and quotation for your order rather than publishing a fixed online rate." },
+      { question: "Can one enquiry cover glass cleaner for several hotel or office locations?", answer: "Yes. List the quantity and receiving location for each site and say whether you need one collection or separate deliveries. Include any different coatings or cleaning arrangements at the sites. The team can then confirm the proposed product and delivery options for the complete requirement without assuming identical surfaces at every location." },
+    ],
+  },
+  "multi-cleaner-liquid": {
+    title: "Multi Cleaner Liquid Supplier in Nepal | Bulk Quotes",
+    description: `Multi Cleaner Liquid in ${getProductPackaging("multi-cleaner-liquid").label} for housekeeping enquiries. Ask ESCU in Kathmandu for pricing; smaller quantities on request.`,
+    questions: [
+      { question: "How do I get a Multi Cleaner Liquid quotation in Nepal?", answer: "Send the preferred drum size, total kg, delivery location and a short list of cleaning tasks. Identify the surface materials and any purchasing restrictions. ESCU confirms the proposed formulation, current price and delivery arrangements for the order; the general product name does not establish a universal cleaning specification." },
+      { question: "What should a repeat Multi Cleaner Liquid order identify?", answer: "Include the previous product label or invoice reference, the quantity needed and any changes to the surfaces or cleaning equipment. Ask for the offered product to be identified on the quotation. Repeat purchasing should still confirm current availability and instructions rather than treating every general-purpose cleaner as an equivalent refill." },
+    ],
+  },
+  "copper-sulphate": {
+    title: "Copper Sulphate Supplier & Price Quotation in Nepal",
+    description: `Copper sulphate in ${getProductPackaging("copper-sulphate").label} from ESCU in Kathmandu. Request a quotation with the required grade, application and delivery location.`,
+    questions: [
+      { question: "How can I get a copper-sulphate price in Nepal?", answer: `Request a quotation with the number of ${getProductPackaging("copper-sulphate").label}, required specification and delivery town. Identify the intended water system and its approved purchasing requirement. ESCU confirms the offered material, current availability and delivery terms; no fixed price, concentration or treatment dose is published here.` },
+      { question: "What should I compare between copper-sulphate quotations?", answer: "Compare the exact product identification, documented grade, total quantity, packaging and delivered cost against your approved specification. Ask for relevant product documents after enquiry before accepting a replacement. A blue appearance, a trade synonym or a lower bag price is not evidence that two supplied materials meet the same requirement." },
+    ],
+  },
+  "soda-ash-powder": {
+    title: "Soda Ash Powder Supplier & Price Quotation in Nepal",
+    description: `Soda ash powder in ${getProductPackaging("soda-ash-powder").label} from ESCU in Kathmandu. Request pricing for sodium carbonate and confirm grade and delivery.`,
+    questions: [
+      { question: "How do I request the price of soda ash powder in Nepal?", answer: `Choose from the listed ${getProductPackaging("soda-ash-powder").label} and send the bag count or total kg, required specification and delivery town. Identify sodium carbonate on the enquiry so it is not confused with another pool-treatment chemical. ESCU confirms the offered grade, availability and quotation for the actual order.` },
+      { question: "Does this listing confirm light or dense soda ash?", answer: "No. The catalogue identifies Soda Ash Powder as sodium carbonate and lists confirmed pack sizes; it does not establish a light or dense grade. If your process or procurement specification requires a particular grade or physical form, state that requirement and have the offered product documents reviewed before ordering." },
+    ],
+  },
+  "wax-fuel": {
+    title: "Wax Fuel Supplier in Nepal | Buffet Fuel Quotes",
+    description: "Wax fuel in tins for compatible buffet and catering warmers. Request pricing from ESCU in Kathmandu; confirm tin weight, dimensions, instructions and delivery.",
+    questions: [
+      { question: "How can I request a wax-fuel price for our catering business?", answer: "Send the number of tins needed, your warmer details, event date and delivery location. Wax Fuel is listed in tins, with the tin weight confirmed on enquiry. Ask the quotation to identify the actual container and any outer-pack quantity so prices are compared for the same supply format." },
+      { question: "Can a wax-fuel quotation confirm supply before a scheduled event?", answer: "Include the date you need the fuel on site and whether you plan to collect it or request delivery. Ask the team to confirm availability, the proposed receiving date and the supplied product instructions before committing the order. The catalogue does not promise immediate stock, a fixed lead time or a particular burn duration." },
     ],
   },
   antiscalant: {

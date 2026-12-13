@@ -128,7 +128,45 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           { name: product.name },
         ]} />
         <div className="grid md:grid-cols-[1fr_260px] gap-12 md:gap-16 items-start">
-          <Reveal>
+          {/* Ordering info — deliberately not called "Spec sheet": we don't
+              have per-product technical specs (purity, dosage)
+              digitized yet, and a card promising specs with none would
+              undercut trust right where it matters most. This only states
+              what's actually true today. */}
+          <Reveal delay={0.1} className="order-1 md:order-2">
+            <aside className="bg-cream border border-line rounded-md p-7 sticky top-28">
+              <div className="eyebrow text-amber-deep mb-5">Ordering info</div>
+              <dl className="space-y-4">
+                <SpecRow k="Pack sizes" v={packaging.label} />
+                {packaging.smallerQuantities && <SpecRow k="Smaller quantities" v="Available on request" />}
+                <SpecRow k="Pricing" v="Ask us for a price" />
+                <SpecRow k="Delivery" v="Nepal-wide" />
+                {product.sdsAvailable && product.sdsUrl ? (
+                  <div className="flex justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
+                    <dt className="text-muted text-sm shrink-0">SDS</dt>
+                    <dd className="text-sm text-right">
+                      <a href={product.sdsUrl} target="_blank" rel="noopener noreferrer" className="text-amber-deep font-medium link-ul">
+                        Download
+                      </a>
+                    </dd>
+                  </div>
+                ) : (
+                  <SpecRow k="SDS & documents" v="After enquiry" />
+                )}
+              </dl>
+              {!(product.sdsAvailable && product.sdsUrl) && (
+                <p className="text-muted text-xs leading-relaxed mt-6 pt-5 border-t border-line">
+                  SDS and related documents are supplied after enquiry. Include the product name and intended use so the team can share the relevant documents.
+                </p>
+              )}
+              <div className="mt-6 flex flex-col gap-3">
+                <Link href={`/quote?product=${encodeURIComponent(product.name)}`} className="btn-primary justify-center">Request a price</Link>
+                <a href={whatsappLink(`Hi ESCU, I'd like pricing for ${product.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-secondary justify-center">Ask on WhatsApp</a>
+              </div>
+            </aside>
+          </Reveal>
+
+          <Reveal className="order-2 md:order-1">
             <div>
               <h2 className="eyebrow text-amber-deep mb-4">About this product</h2>
               <p className="text-ink/70 text-lg leading-relaxed mb-6">{product.description}</p>
@@ -223,39 +261,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </Reveal>
 
-          {/* Ordering info — deliberately not called "Spec sheet": we don't
-              have per-product technical specs (purity, dosage)
-              digitized yet, and a card promising specs with none would
-              undercut trust right where it matters most. This only states
-              what's actually true today. */}
-          <Reveal delay={0.1}>
-            <aside className="bg-cream border border-line rounded-md p-7 sticky top-28">
-              <div className="eyebrow text-amber-deep mb-5">Ordering info</div>
-              <dl className="space-y-4">
-                <SpecRow k="Pack sizes" v={packaging.label} />
-                {packaging.smallerQuantities && <SpecRow k="Smaller quantities" v="Available on request" />}
-                <SpecRow k="Pricing" v="Ask us for a price" />
-                <SpecRow k="Delivery" v="Nepal-wide" />
-                {product.sdsAvailable && product.sdsUrl ? (
-                  <div className="flex justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
-                    <dt className="text-muted text-sm shrink-0">SDS</dt>
-                    <dd className="text-sm text-right">
-                      <a href={product.sdsUrl} target="_blank" rel="noopener noreferrer" className="text-amber-deep font-medium link-ul">
-                        Download
-                      </a>
-                    </dd>
-                  </div>
-                ) : (
-                  <SpecRow k="SDS & documents" v="After enquiry" />
-                )}
-              </dl>
-              {!(product.sdsAvailable && product.sdsUrl) && (
-                <p className="text-muted text-xs leading-relaxed mt-6 pt-5 border-t border-line">
-                  SDS and related product documents are provided after your enquiry. Send the product name and intended use via the quote form or WhatsApp so our team can share the relevant documents for your order.
-                </p>
-              )}
-            </aside>
-          </Reveal>
+
         </div>
 
         {relatedGuides.length > 0 && <section className="mt-12 border-t border-line pt-7" aria-labelledby="product-guides">

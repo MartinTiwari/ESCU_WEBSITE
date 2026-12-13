@@ -42,7 +42,7 @@ function validate(html, filename) {
     assert.ok(faq && faq.mainEntity.length >= 4, `${filename}: missing product buying answers`);
     // These pages have tailored price/suitability answers in addition to the
     // shared ordering/document questions. Guard against silently dropping them.
-    const tailoredFaqProducts = ["bleaching-powder", "floor-cleaner", "hcl-acid", "caustic-soda-flakes", "liquid-chlorine-water", "liquid-chlorine-pool", "antiscalant"];
+    const tailoredFaqProducts = ["bleaching-powder", "floor-cleaner", "hcl-acid", "caustic-soda-flakes", "liquid-chlorine-water", "liquid-chlorine-pool", "antiscalant", "ceramic-cleaner", "glass-cleaner", "multi-cleaner-liquid", "copper-sulphate", "soda-ash-powder", "wax-fuel"];
     if (tailoredFaqProducts.some((slug) => filename.endsWith(`${path.sep}${slug}.html`))) {
       assert.equal(faq.mainEntity.length, 6, `${filename}: tailored buying answers were omitted`);
     }
