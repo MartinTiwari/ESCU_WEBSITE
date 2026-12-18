@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { photos } from "@/lib/photos";
-import { site, whatsappLink } from "@/lib/site";
+import { hiringApplicationUrl, site, whatsappLink } from "@/lib/site";
 
 import Reveal from "@/components/Reveal";
 import PageHeader from "@/components/PageHeader";
@@ -79,7 +79,7 @@ export default function ContactPage() {
               Factory workers and delivery workers. Send us your name and the role you’re interested in.
             </p>
           </div>
-          <a href={whatsappLink("Hi ESCU, I’d like to apply for a job.\nName: \nRole: ")} className="btn-primary">
+          <a href={hiringApplicationUrl} className="btn-primary">
             Apply on WhatsApp
           </a>
         </section>

@@ -50,3 +50,5 @@ export function whatsappLink(message?: string) {
   const base = `https://wa.me/${site.whatsapp.replace("+", "")}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+export const hiringApplicationUrl = whatsappLink("Hi ESCU, I’d like to apply for a job.\nName: \nRole: ");
