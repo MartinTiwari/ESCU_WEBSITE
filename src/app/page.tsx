@@ -24,19 +24,18 @@ const ranges: { category: Category; title: string; image: string; description: s
 export default function Home() {
   return (
     <div className="home-page">
-      <aside aria-label="Hiring notice" className="border-b border-line bg-cream text-ink">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:py-3">
-          <p className="text-sm leading-snug">
-            <strong className="block sm:mr-3 sm:inline">We’re hiring</strong>
-            Factory workers and delivery workers
-          </p>
-          <a href={hiringApplicationUrl} className="inline-flex min-h-11 items-center rounded-sm bg-amber px-4 text-sm font-semibold text-ink hover:bg-amber-bright">
-            Apply on WhatsApp
-          </a>
-        </div>
-      </aside>
-
       <section className="element-hero" aria-labelledby="home-title">
+        <aside aria-label="Hiring notice" className="border-b border-line bg-cream text-ink">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:py-3">
+            <p className="text-sm leading-snug">
+              <strong className="block sm:mr-3 sm:inline">We’re hiring</strong>
+              Factory workers and delivery workers
+            </p>
+            <a href={hiringApplicationUrl} className="inline-flex min-h-11 items-center rounded-sm bg-amber px-4 text-sm font-semibold text-ink hover:bg-amber-bright">
+              Apply on WhatsApp
+            </a>
+          </div>
+        </aside>
         <div className="element-stage">
           <Image
             src="/images/chemical-welcome-hero.webp"
