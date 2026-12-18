@@ -69,6 +69,21 @@ export default function ContactPage() {
       />
 
       <div className="max-w-6xl mx-auto px-5 py-16">
+        <section
+          aria-labelledby="hiring-notice"
+          className="mb-12 flex flex-wrap items-center justify-between gap-5 border border-line border-l-4 border-l-amber bg-cream px-5 py-6 sm:px-8"
+        >
+          <div>
+            <h2 id="hiring-notice" className="font-display text-2xl text-ink">We’re hiring</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Factory workers and delivery workers. Send us your name and the role you’re interested in.
+            </p>
+          </div>
+          <a href={whatsappLink("Hi ESCU, I’d like to apply for a job.\nName: \nRole: ")} className="btn-primary">
+            Apply on WhatsApp
+          </a>
+        </section>
+
         {/* ── Pick a method ─────────────────────────── */}
         <Reveal>
           <div className="flex items-baseline gap-3 mb-8">
