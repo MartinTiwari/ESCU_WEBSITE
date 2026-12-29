@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./mobile-home.css";
+import "./chatbot.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+import SupplyAssistant from "@/components/SupplyAssistant";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 import { site } from "@/lib/site";
@@ -160,7 +161,7 @@ export default function RootLayout({
 
         <main className="flex-1">{children}</main>
         <Footer />
-        <WhatsAppFloat />
+        <SupplyAssistant />
         <GoogleAnalytics />
       </body>
     </html>
