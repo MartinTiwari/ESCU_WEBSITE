@@ -6,6 +6,7 @@ import { hiringApplicationUrl, site, whatsappLink } from "./site";
 export type ChatReply = {
   text: string;
   links?: { label: string; href: string }[];
+  context?: string;
 };
 
 const teamLink = {
@@ -62,39 +63,81 @@ function categoryReply(category: Category): ChatReply {
   };
 }
 
-export function getChatReply(message: string): ChatReply {
+export function getChatReply(message: string, previousMessage?: string): ChatReply {
   const text = normalize(message.slice(0, 1000));
-  const matches = findProducts(text);
+  const matchesPhrase = (phrases: string[]) => phrases.some((phrase) => containsPhrase(text, phrase));
+  const priceQuestion = /\b(price|prices|pricing|cost|rate|rates|quote|quotation|stock|available|availability|order|buy|purchase|bulk|wholesale)\b/.test(text)
+    || matchesPhrase(["मूल्य", "दाम", "भाउ", "कति पर्छ", "kati parcha"]);
+  const packagingQuestion = /\b(pack|packs|packaging|size|sizes|weight|drum|drums|bag|bags|quantity|quantities)\b/.test(text)
+    || matchesPhrase(["प्याक", "प्याकिङ", "साइज", "तौल", "ड्रम", "बोरा"]);
+  const documentQuestion = /\b(sds|msds|document|documents|certificate|certification|specification|specifications|coa|data sheet)\b/.test(text);
+  const deliveryQuestion = /\b(deliver|delivery|shipping|freight|pickup|collect|collection)\b/.test(text)
+    || matchesPhrase(["डेलिभरी", "ढुवानी", "पठाउनु", "delivery huncha"]);
+  const jobQuestion = /\b(job|jobs|hiring|career|careers|vacancy|vacancies|worker|workers|employment|apply)\b/.test(text)
+    || matchesPhrase(["जागिर", "रोजगारी", "कामदार", "काम चाहियो", "काम चाहिन्छ"]);
+  const contactQuestion = /\b(address|location|located|visit|hours|contact|phone|email|call)\b/.test(text)
+    || /\b(where (are|is) (you|escu|the company|the shop)|where to find (you|escu)|opening time|closing time|when (are you|do you) (open|close))\b/.test(text)
+    || /^(are you open|are you closed|open|closed)$/.test(text)
+    || matchesPhrase(["कहाँ", "ठेगाना", "सम्पर्क", "फोन", "खुल्ने समय", "kata cha"]);
+  let matches = findProducts(text);
+
+  // Only explicit, short follow-ups inherit a product from the preceding query.
+  // A new topic such as a location or job question starts its own answer.
+  const followupWords = /^(what|s|is|are|the|its|it|this|that|for|of|and|please|can|you|share|send|tell|me|a|any|request|get|about|current|available|availability|stock|price|prices|pricing|cost|rate|rates|quote|quotation|pack|packs|packaging|size|sizes|weight|drum|drums|bag|bags|quantity|quantities|sds|msds|document|documents|certificate|certification|specification|specifications|coa|data|sheet)$/;
+  const detailFollowup = text.split(" ").every((word) => followupWords.test(word))
+    || /^(मूल्य|दाम|भाउ|कति पर्छ|kati parcha|प्याक|प्याकिङ|साइज|तौल|ड्रम|बोरा)$/.test(text);
+  const deliveryFollowup = /^(?:(?:do you|can you|what about|and) )?(?:deliver|delivery|shipping|freight|pickup|collection)(?: available| possible)?(?: to [\p{L}\p{M} ]+)?$/u.test(text)
+    || /^(डेलिभरी|ढुवानी|पठाउनु|delivery huncha)$/.test(text);
+  const shortFollowup = text.split(" ").length <= 8 && !jobQuestion && !contactQuestion
+    && (((priceQuestion || packagingQuestion || documentQuestion) && detailFollowup) || (deliveryQuestion && deliveryFollowup));
+  const chlorineChoice = /^(for )?(the )?(swimming pool|pool|water treatment|water)$/.test(text);
+  if (matches.length === 0 && previousMessage && (shortFollowup || chlorineChoice)) {
+    const previousProducts = findProducts(normalize(previousMessage.slice(0, 1000)));
+    if (chlorineChoice) {
+      const slug = text.includes("pool") ? "liquid-chlorine-pool" : "liquid-chlorine-water";
+      matches = previousProducts.filter((product) => product.slug === slug);
+    } else {
+      matches = previousProducts;
+    }
+  }
   const links = productLinks(matches);
+  const productNames = matches.map((product) => product.name).join(" or ");
 
   if (/\b(mix|mixing|dose|dosage|dosing|dilute|dilution|ratio|safe|safety|spill|swallow|ingest|burn|eyes|skin)\b/.test(text)) {
     return {
-      text: "Chemical mixing, dosage and dilution depend on the exact supplied product and your application. Follow the supplied label and SDS, and have your responsible operator confirm the instructions. Keep chemicals separate and never mix chlorine or bleach with acids or other cleaners. For exposure or an active incident, seek urgent local medical or emergency help and use the product's emergency instructions. The ESCU team can help you request the relevant product documents.",
+      text: "Follow the supplied label and SDS for mixing, dosage and dilution, and have your responsible operator confirm the instructions for your application. Never mix chlorine or bleach with acids or other cleaners. For exposure or an active incident, seek urgent local medical or emergency help and follow the product's emergency instructions.",
       links: [...links, teamLink],
+      context: productNames || undefined,
     };
   }
 
-  if (/\b(job|jobs|hiring|career|careers|vacancy|vacancies|worker|workers|employment|apply)\b/.test(text)) {
+  if (jobQuestion) {
     return {
       text: "ESCU is hiring factory workers and delivery workers. Apply on WhatsApp with your name and the role you are interested in. Ask the team about the work location, duties, hours and pay.",
       links: [{ label: "Apply on WhatsApp", href: hiringApplicationUrl }],
     };
   }
 
-  if (/\b(sds|msds|document|documents|certificate|certification|specification|specifications|coa|data sheet)\b/.test(text)) {
+  if (documentQuestion) {
     return {
-      text: "Send an enquiry identifying the product and its intended use. ESCU provides the relevant SDS and related product documents after enquiry so you can review the proposed supply before confirming your order. Ask the team to confirm any grade, concentration or certification you require.",
+      text: `ESCU provides the relevant SDS and related product documents after enquiry${productNames ? ` for ${productNames}` : ""}. Send the product and intended use to the team so you can review the proposed supply before confirming an order. Ask them to confirm any required grade or certification.`,
       links: [...links, teamLink],
+      context: productNames || undefined,
     };
   }
 
-  const contactQuestion = /\b(address|location|located|visit|hours|contact|phone|email|call)\b/.test(text)
-    || /\b(where (are|is) (you|escu|the company|the shop)|where to find (you|escu)|opening time|closing time|when (are you|do you) (open|close))\b/.test(text)
-    || /^(are you open|are you closed|open|closed)$/.test(text);
-  if (contactQuestion) {
+  if (contactQuestion && !(matches.length > 0 && containsPhrase(text, "कहाँ"))) {
     return {
-      text: `Customer visits are at ${site.address}. Our hours are ${site.hours}. Call ${site.phone}, WhatsApp ${site.whatsappDisplay} or email ${site.email}. Please call before collecting an order. Our separate registered address is ${site.registeredAddress}.`,
+      text: `Visit us at ${site.address}. Hours are ${site.hours}. Call ${site.phone} or WhatsApp ${site.whatsappDisplay}.${/\bemail\b/.test(text) ? ` Email ${site.email}.` : ""} Please call before collecting an order.`,
       links: [{ label: "Contact and map", href: "/contact" }, teamLink],
+    };
+  }
+
+  if (deliveryQuestion) {
+    return {
+      text: `ESCU handles supply enquiries across Nepal from Kathmandu${productNames ? `, including ${productNames}` : ""}. Send your quantity and delivery town for confirmed freight and timing. For collection at Banshidhar Marg, call before visiting to confirm your order.`,
+      links: [...links, teamLink, { label: "Contact and pickup location", href: "/contact" }],
+      context: productNames || undefined,
     };
   }
 
@@ -102,29 +145,33 @@ export function getChatReply(message: string): ChatReply {
     return {
       text: `There are several catalogue matches. ${matches.some((product) => product.slug.startsWith("liquid-chlorine")) ? "Is your liquid-chlorine enquiry for a swimming pool or water treatment?" : "Which product or form do you need?"} Check the product pages below or ask the team to confirm the required specification.`,
       links: [...links, teamLink],
+      context: productNames,
     };
   }
 
   if (matches.length === 1) {
     const product = matches[0];
     const packaging = getProductPackaging(product.slug);
+    const packs = `${product.name} comes in ${packaging.label}.${packaging.smallerQuantities ? " Smaller quantities are available on request." : ""}`;
+    const quote = "Send your required quantity and delivery town to the team for current pricing and stock.";
     return {
-      text: `${product.description}\n\nListed packs are ${packaging.label}.${packaging.smallerQuantities ? " Smaller quantities are available on request." : ""} For current pricing, stock and delivery, send the team your required quantity, application and delivery town. They will confirm the offered product and quotation.`,
+      text: packagingQuestion ? `${packs}${priceQuestion ? ` ${quote}` : ""}` : priceQuestion ? `${quote} ${packs}` : `${product.description}\n\n${packs} ${quote}`,
       links: [...links, teamLink],
+      context: product.name,
     };
   }
 
-  if (/\b(price|prices|pricing|cost|rate|rates|quote|quotation|stock|available|availability|order|buy|purchase|bulk|wholesale)\b/.test(text)) {
+  if (priceQuestion) {
     return {
       text: "Tell us the product, required quantity, preferred pack size and delivery town. The ESCU team confirms current pricing, stock and delivery for your enquiry. You can request a quote or send your requirements on WhatsApp.",
       links: [{ label: "Request a quote", href: "/quote" }, teamLink],
     };
   }
 
-  if (/\b(deliver|delivery|shipping|freight|pickup|collect|collection)\b/.test(text)) {
+  if (packagingQuestion) {
     return {
-      text: "ESCU handles supply enquiries across Nepal from Kathmandu. Delivery timing and freight are confirmed for your product, quantity and destination. For collection at Banshidhar Marg, call the team before visiting to confirm the order and pickup arrangements.",
-      links: [teamLink, { label: "Contact and pickup location", href: "/contact" }],
+      text: "Which product do you need pack sizes for? Send its name, such as PAC, TCCA or handwash. Listed weights are in kg. Our team can confirm the supply format for your order.",
+      links: [{ label: "Browse all products", href: "/products" }, teamLink],
     };
   }
 
