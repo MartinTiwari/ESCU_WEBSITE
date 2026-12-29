@@ -26,7 +26,8 @@ export default function SupplyAssistant() {
   const pending = useRef(false);
   const lastQuestion = messages.findLast(message => message.role === "user")?.text;
   const enquiry = context && context !== lastQuestion ? `${context} — ${lastQuestion}` : lastQuestion;
-  const prompts = lastQuestion ? ["Pack sizes", "Request a price", "Delivery"] : suggestions;
+  const latestReply = messages.findLast(message => message.role === "assistant");
+  const prompts = latestReply?.context ? ["Pack sizes", "Request a price", "Delivery"] : suggestions;
 
   useEffect(() => {
     if (conversation.current) conversation.current.scrollTop = conversation.current.scrollHeight;
